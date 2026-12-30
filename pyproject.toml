@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ovos-skill-emkay-out-loud"
-version = "0.1.0a1"
+version = "0.1.0a2"
 description = "Reads Emkay Out Loud, the magazine about Emkay, aloud and shows its pictures. Made for Emkay, works on any OpenVoiceOS"
 readme = "README.md"
 license = {text = "Apache-2.0"}

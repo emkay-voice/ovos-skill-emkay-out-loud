@@ -8,6 +8,10 @@ emits:
   mycroft.audio.speech.stop:
     when: somebody says next, back, again, more, a number or stop while it reads
 listens:
+  recognizer_loop:audio_output_end:
+    does: knows that a sentence is over, so the next can be sent
+  recognizer_loop:utterance_start:
+    does: knows which sentence is being said
   ovos.common_reading.vocabulary.get:
     does: tells the names of the magazine again, in the languages asked for
     data:

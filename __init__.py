@@ -19,20 +19,20 @@ more: how it works, and then what is under the hood. "Next", "back", "again", "t
 
 Made for Emkay, works on any OpenVoiceOS. See README.md.
 """
-from ovos_bus_client.message import Message
+from ovos_bus_client.message import Message, dig_for_message
+from ovos_bus_client.session import SessionManager
 from ovos_utils import classproperty
 from ovos_utils.process_utils import RuntimeRequirements
 from ovos_workshop.decorators import intent_handler
 from ovos_workshop.skills.converse import ConversationalSkill
 
+from .ahead import Ahead, sentences
 from .paper import EGG, PROOF, Paper, long_one, stories
 
 #: what is said while it reads, in the order it is looked for
 COMMANDS = ("again", "back", "next", "hood", "more")
 #: the pipeline that reads stories aloud leaves the magazine to this skill when it is told its name
 VOCABULARY = "ovos.common_reading.vocabulary"
-#: letters said in a second, at the slowest, so a long paragraph isn't cut
-SLOWEST = 7
 
 
 def number_in(text, lang):
@@ -58,6 +58,8 @@ class EmkayOutLoudSkill(ConversationalSkill):
         # before OVOSSkill's own setup: OVOS may ask can_converse early
         self._reading = False
         self._command = None             # what was said while it read
+        self._ahead = Ahead()
+        self._session = "default"        # whose reading it is
         self._shown = False
         self._screen = None              # is there a screen? It asks the bus, so it is asked once a reading
         super().__init__(*args, **kwargs)
@@ -72,6 +74,11 @@ class EmkayOutLoudSkill(ConversationalSkill):
         self.paper = Paper(self.file_system.path)
         self.add_event(f"{VOCABULARY}.get", self.handle_vocabulary_get)
         self.handle_vocabulary_get()
+        self.add_event("recognizer_loop:audio_output_end", lambda m: self._mine(m) and self._ahead.ended(), speak_errors=False)
+        self.add_event("recognizer_loop:utterance_start", lambda m: self._mine(m) and self._ahead.started(m.data.get("utterance")), speak_errors=False)
+
+    def _mine(self, message):
+        return self._reading and SessionManager.get(message).session_id == self._session
 
     def handle_vocabulary_get(self, message=None):
         """"Read Emkay Out Loud" begins as a story does, but this skill reads it itself."""
@@ -138,25 +145,39 @@ class EmkayOutLoudSkill(ConversationalSkill):
 
     # -- reading -----------------------------------------------------------------------
 
-    def _say(self, text):
-        """One paragraph. False when something was said meanwhile."""
-        if self._command is None and text:
-            self.speak(text, wait=max(20, len(text) // SLOWEST))
-        return self._command is None
+    def _say(self, *texts):
+        """Some paragraphs, a sentence at a time. False when something was said meanwhile."""
+        self._ahead = Ahead()
+        stopped = lambda: self._command is not None
+        for sentence_ in (s for text in texts for s in sentences(text)):
+            self._ahead.wait(stopped)
+            if stopped():
+                return False
+            self._ahead.sent(sentence_)
+            self.speak(sentence_)
+        self._ahead.wait(stopped, until_empty=True)
+        return not stopped()
+
+    def _render(self, name, data=None):
+        return self.dialog_renderer.render(name, data or {})
 
     def _headlines(self, issue):
         rows = [s for s in stories(issue) if s["section"] != EGG]
         titles = " ".join(sentence(s["title"]) for s in rows)
+        alone, self._reading = not self._reading, True
         if self._has_screen():
             self.gui["title"] = "Emkay Out Loud"
             self.gui["items"] = [{"title": f"{n}. {s['title']}", "subtitle": s.get("tag", "")} for n, s in enumerate(rows, 1)]
             self._show("SYSTEM_list")
-        self.speak_dialog("headlines", {"number": issue.get("number", ""), "count": len(rows), "titles": titles}, wait=max(30, len(titles) // SLOWEST))
+        self._say(self._render("headlines", {"number": issue.get("number", ""), "count": len(rows), "titles": titles}))
+        if alone:
+            self._reading, self._command = False, None
 
     def read(self, issue, only=None):
         """The whole issue from the front page, or only the story in one place."""
         rows, long = stories(issue), long_one(issue)
         self._reading, self._command, self._screen = True, None, None
+        self._session = SessionManager.get(dig_for_message()).session_id
         try:
             self._keep_active()
             if issue.get("language", "en") == "en" and not self.lang.lower().startswith("en"):
@@ -168,7 +189,7 @@ class EmkayOutLoudSkill(ConversationalSkill):
                 self._headlines(issue)
             if self._command is None and not self.settings.get("heard_how"):
                 self.settings["heard_how"] = True
-                self.speak_dialog("how_to", wait=30)
+                self._say(self._render("how_to"))
             place = self._command if self._command == "stop" else min(self._command, len(rows)) - 1 if isinstance(self._command, int) else 0
             while place != "stop" and place < len(rows):
                 goes = self._story(rows[place])
@@ -179,9 +200,7 @@ class EmkayOutLoudSkill(ConversationalSkill):
                 return
             if long and self._ask("ask_long", {"title": sentence(long[0]["title"])}) == "more":
                 self._picture(long[0])
-                for text in long[0]["how"]:
-                    if not self._say(text):
-                        break
+                self._say(*long[0]["how"])
             if self._command != "stop":
                 self.speak_dialog("the_end", wait=True)
         finally:
@@ -195,12 +214,10 @@ class EmkayOutLoudSkill(ConversationalSkill):
         self._picture(story)
         first = [sentence(story["title"])] * titled + story["try"]
         if story.get("say"):
-            first.append(self.dialog_renderer.render("try_it", {"say": story["say"]}))
+            first.append(self._render("try_it", {"say": story["say"]}))
         layers, at = [first, story.get("how") or [], story.get("hood") or []], 0
         while True:
-            for text in layers[at]:
-                if not self._say(text):
-                    break
+            self._say(*layers[at])
             goes, self._command = self._command, None
             deeper = at < 2 and layers[at + 1]
             if goes is None:
@@ -241,12 +258,15 @@ class EmkayOutLoudSkill(ConversationalSkill):
     def converse(self, message=None):
         command = self._said(message) if self._reading else None
         if command:
-            self._interrupt(command)
+            self._interrupt(command, message)
         return bool(command)
 
-    def _interrupt(self, command):
+    def _interrupt(self, command, message=None):
+        """What is being said stops, and so do the sentences that were sent ahead."""
         self._command = command
-        self.bus.emit(Message("mycroft.audio.speech.stop"))
+        self._ahead.wake()
+        message = message or dig_for_message()
+        self.bus.emit(message.forward("mycroft.audio.speech.stop") if message else Message("mycroft.audio.speech.stop"))
 
     def can_stop(self, message=None):
         return self._reading
@@ -283,6 +303,7 @@ class EmkayOutLoudSkill(ConversationalSkill):
         self.gui["caption"] = f"“{story['say']}”" if story.get("say") else ""
         self.gui["fill"] = "PreserveAspectFit"
         self.gui["background_color"] = "#000000"
+        self.gui["frame"] = True          # a picture beside the words: most of them are of a screen, and would look like this one
         self._show("SYSTEM_ImageFrame")
 
     def _release(self):

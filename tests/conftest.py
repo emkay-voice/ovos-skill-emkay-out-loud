@@ -9,6 +9,7 @@ os.environ["XDG_CONFIG_HOME"] = os.path.join(_TMP, "config")
 os.environ["XDG_DATA_HOME"] = os.path.join(_TMP, "data")
 
 import pytest  # noqa: E402
+from ovos_bus_client.message import Message  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 #: Emkay's languages (emkay-voice/design's languages.json) have every text; others may come one file at a time from OVOS Localize
@@ -39,7 +40,7 @@ def web():
 
 
 @pytest.fixture
-def skill(web):
+def skill(web, monkeypatch):
     from ovos_utils.fakebus import FakeBus
 
     from ovos_skill_emkay_out_loud import EmkayOutLoudSkill, Paper
@@ -59,13 +60,18 @@ def skill(web):
         s.said.append(text)
         if text in s.meanwhile:                 # somebody says something while this is read
             said = s.meanwhile.pop(text)
-            s.stop() if said == "stop" else s.converse(type("M", (), {"data": {"utterances": [said]}})())
+            s.stop() if said == "stop" else s.converse(Message("x", {"utterances": [said]}))
+        s._ahead.ended()
 
     def ask(dialog, data=None):
         s.asked.append(dialog)
         return s.replies.pop(0) if s.replies else None
     s.speak, s.ask_yesno = speak, ask
     s.speak_dialog = lambda name, data=None, **kwargs: speak(name)
+    real = s._render
+    s._render = lambda name, data=None: real(name, data) if name == "try_it" else name
+    from ovos_skill_emkay_out_loud import Ahead
+    monkeypatch.setattr(Ahead, "sent", lambda self, text: None)          # nothing is said aloud here, so nothing is waited for
     s.activate = lambda *a, **k: None
     yield s
     s.shutdown()

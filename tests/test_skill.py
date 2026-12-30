@@ -6,6 +6,7 @@ from ovos_bus_client.message import Message
 
 from conftest import A, LANGS, ROOT
 from ovos_skill_emkay_out_loud import VOCABULARY, number_in
+from ovos_skill_emkay_out_loud.ahead import Ahead, sentences
 from ovos_skill_emkay_out_loud.paper import FRESH, Paper, in_language
 
 
@@ -15,7 +16,7 @@ def msg(**data):
 
 def test_reads_from_the_front_page_to_the_end(skill):
     skill.handle_read(msg())
-    assert skill.said == ["Hi!", "headlines", "The old phone.", "The old phone try.", "Learn maths.", "Learn maths try.", "Try it yourself. Say: Teach me maths",
+    assert skill.said == ["Hi!", "headlines", "The old phone.", "The old phone try.", "Learn maths.", "Learn maths try.", "Try it yourself.", "Say: Teach me maths",
                           "Better Norwegian.", "Better Norwegian try.", "the_end"]
     assert skill.asked == ["ask_more", "ask_more", "ask_long"]        # nobody answered, so it went on; a short piece has no more to ask about
     assert not skill._reading
@@ -151,3 +152,31 @@ def test_every_language_has_every_text():
         assert len(json.loads((folder / "skill.json").read_text(encoding="utf-8"))["examples"]) == 4
         rows = [json.loads(line) for line in (ROOT / f"test/end2end/golden_utterances_{lang}.jsonl").read_text(encoding="utf-8").splitlines()]
         assert len(rows) >= 14 and {r["intent_label"] for r in rows} == {"read.intent", "headlines.intent", "issue.intent", "find.intent"}
+
+
+def test_a_sentence_at_a_time():
+    assert list(sentences("Say hello. Is it H. C. Andersen? “Yes!” he said, and left. The 1. of May.")) == ["Say hello.", "Is it H. C. Andersen?", "“Yes!” he said, and left.", "The 1. of May."]
+    long = "This is a long one, " * 12
+    assert all(len(s) <= 160 for s in sentences(long)) and " ".join(sentences(long)) == long.strip()
+
+
+def test_a_few_are_sent_ahead():
+    clock = [0]
+    ahead = Ahead(clock=lambda: clock[0])
+    for text in ("one", "two", "three"):
+        ahead.sent(text)
+    ahead.ended()
+    ahead.wake()
+    clock[0] = 1
+    ahead.wait(lambda: False)               # the first is over, so there is room
+    assert len(ahead.held) == 2
+    ahead.started("three")                  # only its start was told: "two" is over
+    clock[0] = 2
+    ahead.wait(lambda: False)
+    assert [h["text"] for h in ahead.held] == ["three"]
+    clock[0] = 60                           # nothing is told about it, but it has had its time
+    ahead.wait(lambda: False, until_empty=True)
+    assert not ahead.held
+    ahead.sent("four")
+    ahead.wait(lambda: True, until_empty=True)      # somebody said something
+
