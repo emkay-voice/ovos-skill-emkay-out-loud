@@ -1,0 +1,23 @@
+{
+ "skill_id": "ovos-skill-emkay-out-loud.emkay-voice",
+ "source": "https://github.com/emkay-voice/ovos-skill-emkay-out-loud",
+ "package_name": "ovos-skill-emkay-out-loud",
+ "pip_spec": "ovos-skill-emkay-out-loud",
+ "license": "Apache-2.0",
+ "author": "emkay-voice",
+ "name": "Emkay Out Loud",
+ "description": "Leser Emkay Out Loud, magasinet om Emkay, høyt og viser bildene. Be om mer, og hør hvordan ting virker, eller spør hva det har skrevet om noe.",
+ "examples": [
+  "les emkay out loud",
+  "hva står det i emkay out loud?",
+  "les nummer 1 av emkay out loud",
+  "hva har emkay out loud skrevet om lærerne?"
+ ],
+ "tags": [
+  "emkay",
+  "magazine",
+  "news",
+  "reading"
+ ],
+ "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-emkay-out-loud/main/icon.png"
+}

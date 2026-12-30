@@ -1,0 +1,17 @@
+{"utterance": "qu'est-ce qu'emkay out loud a écrit sur les professeurs", "lang": "fr-FR", "skill_id": "ovos-skill-emkay-out-loud.emkay-voice", "intent_label": "find.intent", "machine_generated": true}
+{"utterance": "que dit le magazine emkay sur les professeurs", "lang": "fr-FR", "skill_id": "ovos-skill-emkay-out-loud.emkay-voice", "intent_label": "find.intent", "machine_generated": true}
+{"utterance": "trouve quelque chose sur les professeurs dans emkay out loud", "lang": "fr-FR", "skill_id": "ovos-skill-emkay-out-loud.emkay-voice", "intent_label": "find.intent", "machine_generated": true}
+{"utterance": "est-ce qu'emkay out loud a écrit sur les professeurs", "lang": "fr-FR", "skill_id": "ovos-skill-emkay-out-loud.emkay-voice", "intent_label": "find.intent", "machine_generated": true}
+{"utterance": "qu'est-ce qu'il y a dans emkay out loud", "lang": "fr-FR", "skill_id": "ovos-skill-emkay-out-loud.emkay-voice", "intent_label": "headlines.intent", "machine_generated": true}
+{"utterance": "qu'est-ce qu'il y a dans le magazine emkay", "lang": "fr-FR", "skill_id": "ovos-skill-emkay-out-loud.emkay-voice", "intent_label": "headlines.intent", "machine_generated": true}
+{"utterance": "les titres d'emkay out loud", "lang": "fr-FR", "skill_id": "ovos-skill-emkay-out-loud.emkay-voice", "intent_label": "headlines.intent", "machine_generated": true}
+{"utterance": "de quoi parle emkay out loud", "lang": "fr-FR", "skill_id": "ovos-skill-emkay-out-loud.emkay-voice", "intent_label": "headlines.intent", "machine_generated": true}
+{"utterance": "lis le numéro 1 d'emkay out loud", "lang": "fr-FR", "skill_id": "ovos-skill-emkay-out-loud.emkay-voice", "intent_label": "issue.intent", "machine_generated": true}
+{"utterance": "ouvre le numéro 1 d'emkay out loud", "lang": "fr-FR", "skill_id": "ovos-skill-emkay-out-loud.emkay-voice", "intent_label": "issue.intent", "machine_generated": true}
+{"utterance": "lis emkay out loud numéro 1", "lang": "fr-FR", "skill_id": "ovos-skill-emkay-out-loud.emkay-voice", "intent_label": "issue.intent", "machine_generated": true}
+{"utterance": "lis le numéro 1 du magazine emkay", "lang": "fr-FR", "skill_id": "ovos-skill-emkay-out-loud.emkay-voice", "intent_label": "issue.intent", "machine_generated": true}
+{"utterance": "lis emkay out loud", "lang": "fr-FR", "skill_id": "ovos-skill-emkay-out-loud.emkay-voice", "intent_label": "read.intent", "machine_generated": true}
+{"utterance": "lis-moi emkay out loud", "lang": "fr-FR", "skill_id": "ovos-skill-emkay-out-loud.emkay-voice", "intent_label": "read.intent", "machine_generated": true}
+{"utterance": "ouvre emkay out loud", "lang": "fr-FR", "skill_id": "ovos-skill-emkay-out-loud.emkay-voice", "intent_label": "read.intent", "machine_generated": true}
+{"utterance": "lance emkay out loud", "lang": "fr-FR", "skill_id": "ovos-skill-emkay-out-loud.emkay-voice", "intent_label": "read.intent", "machine_generated": true}
+{"utterance": "lis le dernier numéro d'emkay out loud", "lang": "fr-FR", "skill_id": "ovos-skill-emkay-out-loud.emkay-voice", "intent_label": "read.intent", "machine_generated": true}

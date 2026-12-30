@@ -1,0 +1,17 @@
+{"utterance": "zer idatzi du emkay out loud aldizkariak irakasleei buruz", "lang": "eu-ES", "skill_id": "ovos-skill-emkay-out-loud.emkay-voice", "intent_label": "find.intent", "machine_generated": true}
+{"utterance": "zer dio emkayren aldizkariak irakasleei buruz", "lang": "eu-ES", "skill_id": "ovos-skill-emkay-out-loud.emkay-voice", "intent_label": "find.intent", "machine_generated": true}
+{"utterance": "bilatu zerbait irakasleei buruz emkay out loud aldizkarian", "lang": "eu-ES", "skill_id": "ovos-skill-emkay-out-loud.emkay-voice", "intent_label": "find.intent", "machine_generated": true}
+{"utterance": "idatzi du emkay out loud aldizkariak irakasleei buruz", "lang": "eu-ES", "skill_id": "ovos-skill-emkay-out-loud.emkay-voice", "intent_label": "find.intent", "machine_generated": true}
+{"utterance": "zer dago emkay out loud aldizkarian", "lang": "eu-ES", "skill_id": "ovos-skill-emkay-out-loud.emkay-voice", "intent_label": "headlines.intent", "machine_generated": true}
+{"utterance": "zer dago emkayren aldizkarian", "lang": "eu-ES", "skill_id": "ovos-skill-emkay-out-loud.emkay-voice", "intent_label": "headlines.intent", "machine_generated": true}
+{"utterance": "emkay out loud aldizkariaren titularrak", "lang": "eu-ES", "skill_id": "ovos-skill-emkay-out-loud.emkay-voice", "intent_label": "headlines.intent", "machine_generated": true}
+{"utterance": "zeri buruz idazten du emkay out loud aldizkariak", "lang": "eu-ES", "skill_id": "ovos-skill-emkay-out-loud.emkay-voice", "intent_label": "headlines.intent", "machine_generated": true}
+{"utterance": "irakurri emkay out loud aldizkariaren 1 zenbakia", "lang": "eu-ES", "skill_id": "ovos-skill-emkay-out-loud.emkay-voice", "intent_label": "issue.intent", "machine_generated": true}
+{"utterance": "ireki emkay out loud aldizkariaren 1 zenbakia", "lang": "eu-ES", "skill_id": "ovos-skill-emkay-out-loud.emkay-voice", "intent_label": "issue.intent", "machine_generated": true}
+{"utterance": "irakurri emkay out loud 1 zenbakia", "lang": "eu-ES", "skill_id": "ovos-skill-emkay-out-loud.emkay-voice", "intent_label": "issue.intent", "machine_generated": true}
+{"utterance": "irakurri emkayren aldizkariaren 1 zenbakia", "lang": "eu-ES", "skill_id": "ovos-skill-emkay-out-loud.emkay-voice", "intent_label": "issue.intent", "machine_generated": true}
+{"utterance": "irakurri emkay out loud", "lang": "eu-ES", "skill_id": "ovos-skill-emkay-out-loud.emkay-voice", "intent_label": "read.intent", "machine_generated": true}
+{"utterance": "irakurri iezadazu emkay out loud", "lang": "eu-ES", "skill_id": "ovos-skill-emkay-out-loud.emkay-voice", "intent_label": "read.intent", "machine_generated": true}
+{"utterance": "ireki emkay out loud", "lang": "eu-ES", "skill_id": "ovos-skill-emkay-out-loud.emkay-voice", "intent_label": "read.intent", "machine_generated": true}
+{"utterance": "hasi emkay out loud", "lang": "eu-ES", "skill_id": "ovos-skill-emkay-out-loud.emkay-voice", "intent_label": "read.intent", "machine_generated": true}
+{"utterance": "irakurri emkay out loud aldizkariaren azken zenbakia", "lang": "eu-ES", "skill_id": "ovos-skill-emkay-out-loud.emkay-voice", "intent_label": "read.intent", "machine_generated": true}

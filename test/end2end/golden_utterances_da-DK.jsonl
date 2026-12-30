@@ -1,0 +1,17 @@
+{"utterance": "hvad har emkay out loud skrevet om lærerne", "lang": "da-DK", "skill_id": "ovos-skill-emkay-out-loud.emkay-voice", "intent_label": "find.intent", "machine_generated": true}
+{"utterance": "hvad skriver emkay magasinet om lærerne", "lang": "da-DK", "skill_id": "ovos-skill-emkay-out-loud.emkay-voice", "intent_label": "find.intent", "machine_generated": true}
+{"utterance": "find noget om lærerne i emkay out loud", "lang": "da-DK", "skill_id": "ovos-skill-emkay-out-loud.emkay-voice", "intent_label": "find.intent", "machine_generated": true}
+{"utterance": "har emkay out loud skrevet om lærerne", "lang": "da-DK", "skill_id": "ovos-skill-emkay-out-loud.emkay-voice", "intent_label": "find.intent", "machine_generated": true}
+{"utterance": "hvad står der i emkay out loud", "lang": "da-DK", "skill_id": "ovos-skill-emkay-out-loud.emkay-voice", "intent_label": "headlines.intent", "machine_generated": true}
+{"utterance": "hvad er der i emkay magasinet", "lang": "da-DK", "skill_id": "ovos-skill-emkay-out-loud.emkay-voice", "intent_label": "headlines.intent", "machine_generated": true}
+{"utterance": "overskrifterne fra emkay out loud", "lang": "da-DK", "skill_id": "ovos-skill-emkay-out-loud.emkay-voice", "intent_label": "headlines.intent", "machine_generated": true}
+{"utterance": "hvad skriver emkay out loud om", "lang": "da-DK", "skill_id": "ovos-skill-emkay-out-loud.emkay-voice", "intent_label": "headlines.intent", "machine_generated": true}
+{"utterance": "læs nummer 1 af emkay out loud", "lang": "da-DK", "skill_id": "ovos-skill-emkay-out-loud.emkay-voice", "intent_label": "issue.intent", "machine_generated": true}
+{"utterance": "åbn nummer 1 af emkay out loud", "lang": "da-DK", "skill_id": "ovos-skill-emkay-out-loud.emkay-voice", "intent_label": "issue.intent", "machine_generated": true}
+{"utterance": "læs emkay out loud nummer 1", "lang": "da-DK", "skill_id": "ovos-skill-emkay-out-loud.emkay-voice", "intent_label": "issue.intent", "machine_generated": true}
+{"utterance": "læs nummer 1 af emkay magasinet", "lang": "da-DK", "skill_id": "ovos-skill-emkay-out-loud.emkay-voice", "intent_label": "issue.intent", "machine_generated": true}
+{"utterance": "læs emkay out loud", "lang": "da-DK", "skill_id": "ovos-skill-emkay-out-loud.emkay-voice", "intent_label": "read.intent", "machine_generated": true}
+{"utterance": "læs emkays magasin", "lang": "da-DK", "skill_id": "ovos-skill-emkay-out-loud.emkay-voice", "intent_label": "read.intent", "machine_generated": true}
+{"utterance": "åbn emkay out loud", "lang": "da-DK", "skill_id": "ovos-skill-emkay-out-loud.emkay-voice", "intent_label": "read.intent", "machine_generated": true}
+{"utterance": "start emkay out loud", "lang": "da-DK", "skill_id": "ovos-skill-emkay-out-loud.emkay-voice", "intent_label": "read.intent", "machine_generated": true}
+{"utterance": "læs det nyeste nummer af emkay out loud", "lang": "da-DK", "skill_id": "ovos-skill-emkay-out-loud.emkay-voice", "intent_label": "read.intent", "machine_generated": true}

@@ -1,0 +1,14 @@
+# The bus messages this repo sends and hears – read by the Emkay technical manual
+# (emkay.ai/technical-manual), format: github.com/emkay-voice/design/blob/main/guide/bus.md
+
+emits:
+  ovos.common_reading.vocabulary:
+    when: at the start, and when the reading pipeline asks – "read Emkay Out Loud" is for this skill and not a story to look for; at shutdown, that it is gone
+    data: '{skill_id, lang, own: [the names of the magazine], remove}'
+  mycroft.audio.speech.stop:
+    when: somebody says next, back, again, more, a number or stop while it reads
+listens:
+  ovos.common_reading.vocabulary.get:
+    does: tells the names of the magazine again, in the languages asked for
+    data:
+      langs: optional – the languages
