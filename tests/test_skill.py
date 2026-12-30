@@ -81,11 +81,13 @@ def test_an_issue_by_its_number(skill):
     skill.said.clear()
     skill.handle_issue(msg(number="7"))
     assert skill.said == ["no_issue"] and number_in("3", "en-US") == 3 and number_in("", "en-US") == 0
+    five = {"da-DK": "nummer fem", "de-DE": "nummer fünf", "nb-NO": "nummer fem", "fr-FR": "numéro cinq", "en-US": "number five", "eu-ES": "bost zenbakia"}
+    assert {number_in(text, lang) for lang, text in five.items()} == {5} and number_in("the fifth", "en-US") == 5
 
 
 def test_what_was_written_about_something(skill):
     skill.handle_find(msg(topic="maths"))
-    assert skill.said[:2] == ["found", "Learn maths."] and "The old phone." not in skill.said and "the_end" not in skill.said
+    assert skill.said[:2] == ["found", "Learn maths try."] and "The old phone." not in skill.said and "the_end" not in skill.said
     skill.said.clear()
     skill.handle_find(msg(topic="submarines"))
     assert skill.said == ["not_found"]

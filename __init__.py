@@ -42,7 +42,8 @@ def number_in(text, lang):
         return int(digits[0])
     try:
         from ovos_number_parser import extract_number
-        return int(extract_number(str(text or ""), lang=lang, ordinals=True) or 0)
+        # "five" first: in some languages it isn't found when "the fifth" is looked for
+        return int(extract_number(str(text or ""), lang=lang) or extract_number(str(text or ""), lang=lang, ordinals=True) or 0)
     except Exception:       # not in that language
         return 0
 
@@ -161,7 +162,7 @@ class EmkayOutLoudSkill(ConversationalSkill):
             if issue.get("language", "en") == "en" and not self.lang.lower().startswith("en"):
                 self.speak_dialog("english_only", wait=True)
             if only is not None:
-                self._story((rows + long)[only])
+                self._story((rows + long)[only], titled=False)      # its title was said just now
                 return
             if self._say(issue.get("hello", "")):
                 self._headlines(issue)
@@ -187,12 +188,12 @@ class EmkayOutLoudSkill(ConversationalSkill):
             self._reading = False
             self._release()
 
-    def _story(self, story):
+    def _story(self, story, titled=True):
         """One story, as deep as somebody wants. Where to go then: next, back, again, stop, or the number of a story."""
         self._command = None
         self._keep_active()
         self._picture(story)
-        first = [sentence(story["title"]), *story["try"]]
+        first = [sentence(story["title"])] * titled + story["try"]
         if story.get("say"):
             first.append(self.dialog_renderer.render("try_it", {"say": story["say"]}))
         layers, at = [first, story.get("how") or [], story.get("hood") or []], 0
@@ -229,7 +230,7 @@ class EmkayOutLoudSkill(ConversationalSkill):
         for name in COMMANDS:
             if self.voc_match(utterance, name):
                 return name
-        return number_in(utterance, self.lang) or None
+        return (number_in(utterance, self.lang) or None) if len((utterance or "").split()) <= 3 else None
 
     def _said(self, message):
         return next((c for u in (message.data.get("utterances") or [] if message else []) if (c := self._command_in(u))), None)
